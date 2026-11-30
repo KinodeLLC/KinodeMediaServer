@@ -1,6 +1,6 @@
 # Installing on Linux
 
-Version 1.5.0. Downloads and checksums are on https://kinode.tv/download.
+Download the package for your architecture and check it against `SHA256SUMS` on the [Linux download page](https://kinode.tv/download#linux). The page lists the current filenames and commands.
 
 The packages carry their own Node runtime and the same full ffmpeg as the Windows installer, so nothing else needs installing for playback to work. They set up a systemd service called `kinode-media-server` that starts with the machine. When it's running, open `http://localhost:5466`, or the machine's address on port 5466 from another device, and create the first account.
 
@@ -15,19 +15,11 @@ Tested on Ubuntu 24.04 with an NVIDIA card.
 
 ## Ubuntu, Debian, Mint
 
-```
-sudo apt install ./kinode-media-server_1.5.0_amd64.deb
-```
-
-Use the `arm64` file on 64-bit ARM. To update, install the next `.deb` the same way.
+Use the `.deb` for `amd64` (Intel or AMD) or `arm64` (64-bit ARM). In the download folder, run `sudo apt install` followed by `./` and the exact downloaded filename. To update, install the new `.deb` the same way. See the [Linux download page](https://kinode.tv/download#linux) for commands with the current filenames.
 
 ## Any systemd distribution
 
-```
-tar xzf kinode-media-server-1.5.0-linux-x64.tar.gz
-cd kinode-media-server-1.5.0-linux-x64
-sudo ./install.sh
-```
+Download the tarball for x64 (Intel or AMD) or arm64 (64-bit ARM). In the download folder, run `tar xzf` followed by the exact downloaded filename. Change into the folder that was extracted, then run `sudo ./install.sh`. See the [Linux download page](https://kinode.tv/download#linux) for commands with the current filenames.
 
 Add `--open-firewall` to open the port in ufw or firewalld. The tarball install updates itself from Settings, Updates.
 
@@ -43,13 +35,7 @@ What should matter:
 
 ## Docker
 
-There is no image to pull yet. The download page has a `Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh` that build one on your machine from the tarball. They haven't been run end to end, so treat them as a starting point.
-
-1. Put the three Docker files and the tarball for your machine in one folder.
-2. Edit `docker-compose.yml` and point `/path/to/your/media` at your media.
-3. `docker compose up -d`
-
-Your accounts and library live in `./data` next to the compose file. Your media is mounted read-only at `/media`. For an NVIDIA card you need the NVIDIA Container Toolkit; without one, delete the `deploy:` block. For Intel or AMD, uncomment the `devices:` lines.
+The downloaded Compose template references a registry image. It does not build an image from the Linux tarball. If you have registry access, follow the pull instructions. Otherwise, download the matching tarball and Docker files and follow the [maintained local build steps](https://kinode.tv/docs#linux-docker), including starting Compose with `--pull never` after building the image.
 
 ## Uninstalling
 

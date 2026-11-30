@@ -21,7 +21,7 @@ This repo is where you get downloads, report bugs and ask questions. The code it
 | Ubuntu, Debian, Mint (Intel or AMD) | `.deb` for amd64 |
 | Any other 64-bit Linux with systemd | Linux tarball for x64 |
 | 64-bit ARM Linux, like a Raspberry Pi 4 or 5 | `.deb` or tarball for arm64 (see the note below) |
-| Docker | Build it yourself from the tarball, see [docs/linux.md](docs/linux.md) |
+| Docker | [Pull with registry access or build locally from the tarball](docs/linux.md#docker) |
 
 Install guides: [Windows](docs/windows.md) · [Linux, Raspberry Pi and Docker](docs/linux.md)
 
@@ -31,7 +31,7 @@ A few honest notes:
 
 - **Check the Windows publisher before running the installer.** It should say **KINODE LLC**. If Windows shows **Unknown publisher**, a different publisher, or an invalid signature, don't run the installer. See the [Windows install guide](docs/windows.md#verify-the-installer).
 - **The ARM builds have never been run on real ARM hardware.** They are built from the same code and checked to contain ARM binaries, but nobody has tried them on a Pi yet. If you do, please tell me how it went, good or bad, in an issue.
-- **There is no Docker image to pull yet.** There is a Dockerfile and compose file that build one from the Linux tarball. They have not been run end to end.
+- **The Docker Compose template pulls an image.** If you don't have registry access, follow the [local build steps](https://kinode.tv/docs#linux-docker) before running Compose.
 
 ## Where you can watch
 
